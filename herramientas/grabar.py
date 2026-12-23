@@ -1,7 +1,7 @@
 # Graba con ElevenLabs lo que falte, corta por sílabas y escribe contenido.js. Uso: python3 herramientas/grabar.py [--borrar id ...]
 import json,os,re,subprocess,sys,concurrent.futures as cf
 sys.path.insert(0,os.path.dirname(__file__));from tts import tts
-VOZ="1109HrZokF5kFYLOwVM4" # Delfina
+VOZ="AYsCmpDhPcHnzDaY1aUt" # Nahuel
 C=json.load(open('contenido.base.json'));R='herramientas/crudo';os.makedirs(R,exist_ok=True)
 for x in sys.argv[2:]:
     for f in (f'{R}/{x}.mp3',f'audio/{x}.mp3'):
@@ -32,22 +32,22 @@ def tramos(f,db):
     return pts,dur
 def hacer(k):
     t,n,v=T[k];out=f'audio/{k}.mp3'
-    for intento in range(4):
+    for intento in range(6):
         crudo=f'{R}/{k}.mp3'
         if not os.path.exists(crudo):
             tx=t if intento<2 or n==0 else re.sub(r'\.\.\. |\. ',' ... — ',t)
-            a,_=tts(tx,VOZ,stab=.6+.1*(intento%3),speed=v);open(crudo,'wb').write(a)
+            a,_=tts(tx,VOZ,stab=.5+.1*(intento%3),speed=v);open(crudo,'wb').write(a)
         mx=float(re.search(r'max_volume: (-?[\d.]+)',ff('-i',crudo,'-af','volumedetect','-f','null','-')).group(1))
         ff('-i',crudo,'-af',f'volume={-1.5-mx}dB','-ac','1','-ar','44100','-b:a','64k',out)
         if n==0:
             tr,d=tramos(out,-42);return k,[[max(0,round(tr[0][0]-.04,2)),round(min(d,tr[-1][1]+.1),2)]],intento
         for db in (-38,-34,-42,-30,-27,-24):
             tr,d=tramos(out,db)
-            if len(tr)==n: return k,[[max(0,round(a-.04,2)),round(min(d,b+.08),2)] for a,b in tr],intento
+            if len(tr)==n and all(.16<=b-a<=1.25 for a,b in tr): return k,[[max(0,round(a-.04,2)),round(min(d,b+.08),2)] for a,b in tr],intento
         os.remove(crudo)
     return k,None,9
 cor={};mal=[]
-with cf.ThreadPoolExecutor(3) as ex:
+with cf.ThreadPoolExecutor(2) as ex:
     for k,c,i in ex.map(hacer,T):
         if c is None: mal.append(k)
         cor[k]=c

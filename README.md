@@ -12,7 +12,7 @@ Práctica del habla para nenes y nenas a los que les cuesta hablar (pensada desd
 | Mi nombre | Las letras del propio nombre, con la posición de la boca. |
 | Letras | El abecedario ordenado por dificultad, con CH, LL y RR. |
 | Juntar | Consonante + vocal, hasta las trabadas (pla, bra, tre). |
-| Palabras y Difíciles | 94 palabras con dibujo, separadas en sílabas que suenan al tocarlas. |
+| Palabras y Difíciles | 93 palabras con dibujo, separadas en sílabas que suenan al tocarlas. |
 | Frases | De «El pato toma sopa» a los tres tristes tigres. |
 | Espejo y respirar | Copiar la boca con la cámara, y calmarse antes de empezar. |
 | Para la familia | Cómo acompañar, cuándo consultar, y elegir el sonido a practicar. |

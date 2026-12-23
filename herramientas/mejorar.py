@@ -6,7 +6,7 @@ from tts import tts
 for k in ids[pi::pn]:
     ok=None
     for t in range(4):
-        a,_=tts(T[k],"1109HrZokF5kFYLOwVM4",stab=.5+.1*t,speed=.88,prev=["Mirá, esto se llama: ","¿Qué es esto? Es un ","La palabra es: ",None][t]);f=f'herramientas/crudo/{k}.t{t}.mp3';open(f,'wb').write(a)
+        a,_=tts(T[k],"AYsCmpDhPcHnzDaY1aUt",stab=.5+.1*t,speed=.88,prev=["Mirá, esto se llama: ","¿Qué es esto? Es un ","La palabra es: ",None][t]);f=f'herramientas/crudo/{k}.t{t}.mp3';open(f,'wb').write(a)
         s,_=m.transcribe(son(f),language='es',beam_size=5,temperature=0);r=' '.join(x.text for x in s).strip()
         if norm(r)==norm(T[k]): ok=t;break
     if ok is not None: shutil.copy(f,f'herramientas/crudo/{k}.mp3')

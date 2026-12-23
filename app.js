@@ -29,7 +29,7 @@ async function decir(lista,pausa=180){
   callar();const mio=turno;audio();
   for(const x of [].concat(typeof lista==='string'?[lista]:lista)){
     const [k,i=0,al]=Array.isArray(x)?x:[x];
-    try{const b=await traer(k.includes('/')?k:`audio/${k}.mp3`);if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
+    try{const b=await traer((k.includes("/")?k:`audio/${k}.mp3`)+"?v=2");if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
     if(mio!==turno)return false;await espera(pausa);if(mio!==turno)return false}
   return true}
 async function decirNombre(cual){ // "hola" o "bravo": voz grabada si el nombre es común; si no, la voz del aparato
