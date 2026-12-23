@@ -26,17 +26,17 @@ Práctica del habla para nenes y nenas a los que les cuesta hablar (desde los 6 
 - **Psicología:** nunca aparece «mal». Se premia probar, no solo que salga. La práctica termina sola para no cansar.
 - **Pedagogía:** imprenta mayúscula, palabras de uso en la Argentina, tipografía Andika (hecha para aprender a leer).
 - **Sin leer:** toda consigna se escucha, se repite con la oreja o tocando a Pepe, y se responde tocando dibujos.
-- **Sin puntaje de pronunciación:** los reconocedores de voz fallan mucho con chicos. Hay una evaluación automática en prueba, apagada (`OIDO=false`).
+- **Pepe responde solo:** con permiso de un adulto, compara los sonidos de la palabra con los esperados y con los errores típicos, por código y sin IA generativa. Nunca dice «mal»: «Yo escuché otra cosa. Escuchá: pa-to. ¿Probamos?», dos intentos como máximo. Ante la duda, la culpa es de Pepe. Con la erre y las trabadas, y de 3 a 5 años, no corrige: muestra cómo se dice. Se midió solo con voces artificiales; falta calibrarlo con chicos reales.
 
 Fuentes: [ASHA](https://www.asha.org/practice-portal/clinical-topics/articulation-and-phonology/), [práctica del habla en casa, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11606383/), [Vivar y León, 2009](https://talkbank.org/phon/access/0docs/vivar2009.pdf), [NIDCD](https://www.nidcd.nih.gov/health/speech-and-language). El diseño se discutió con agentes de IA en roles de fonoaudiología, pedagogía, psicología, neurología y audiología. **Todavía no lo revisó un profesional real.**
 
 ## Privacidad
 
-El nombre, los avances, la voz y la cámara quedan en el aparato. A n8n solo llegan un número al azar, la edad elegida, la cantidad de prácticas y lo que un adulto escriba en el buzón.
+El nombre, los avances y la cámara quedan en el aparato. La voz también, salvo que un adulto permita que Pepe responda: en ese caso la grabación de la palabra viaja a nuestro servidor sin el nombre, se analiza y se descarta. No se guarda ni pasa por otras empresas. A n8n solo llegan un número al azar, la edad elegida, la cantidad de prácticas y lo que un adulto escriba en el buzón.
 
 ## Cómo está hecho
 
-HTML, CSS y JavaScript sin dependencias. Voces grabadas con ElevenLabs; los nombres poco comunes usan la voz del aparato. El registro y el buzón pasan por n8n (`pepe-registro`, `pepe-numeros`, `pepe-buzon`).
+HTML, CSS y JavaScript sin dependencias. Voces grabadas con ElevenLabs; los nombres poco comunes usan la voz del aparato. El registro y el buzón pasan por n8n (`pepe-registro`, `pepe-numeros`, `pepe-buzon`, `pepe-oido`).
 
 ```bash
 python3 herramientas/armar_contenido.py   # letras, sílabas, palabras y frases

@@ -1,5 +1,5 @@
 'use strict';
-const C=window.CONTENIDO,API='https://n8n.consultorarz.com/webhook/',OIDO=false; // OIDO: Pepe evalúa la palabra en nuestro servidor, solo con permiso del adulto
+const C=window.CONTENIDO,API='https://n8n.consultorarz.com/webhook/',OIDO=true; // OIDO: Pepe evalúa la palabra en nuestro servidor, solo con permiso del adulto
 const $=s=>document.querySelector(s),app=$('#app');
 const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -29,7 +29,7 @@ async function decir(lista,pausa=180){
   callar();const mio=turno;audio();
   for(const x of [].concat(typeof lista==='string'?[lista]:lista)){
     const [k,i=0,al]=Array.isArray(x)?x:[x];
-    try{const b=await traer((k.includes("/")?k:`audio/${k}.mp3`)+"?v=3");if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
+    try{const b=await traer((k.includes("/")?k:`audio/${k}.mp3`)+"?v=4");if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
     if(mio!==turno)return false;await espera(pausa);if(mio!==turno)return false}
   return true}
 async function decirNombre(cual){ // "hola" o "bravo": voz grabada si el nombre es común; si no, la voz del aparato
@@ -89,7 +89,7 @@ function portada(){
   ${OIDO?`<label class="permiso"><input type="checkbox" id="permiso" ${mem.oido?'checked':''}><span>Soy un adulto y dejo que Pepe escuche las palabras para responderle. La voz va a nuestro servidor, se analiza y se descarta: no la guardamos.</span></label>`:''}
   <button class="grande verde">¡Vamos!</button></form>
   <button class="texto" id="p-fam">Para la familia</button><p id="contador" class="chico"></p>`,'centro');
-  clic('[data-n]',b=>entrar(b.dataset.n));clic('#p-fam',familia);
+  clic('[data-n]',b=>entrar(b.dataset.n));clic('#p-fam',familia);const pe=$('#permiso');if(pe)pe.onchange=()=>{mem.oido=pe.checked;guardar()};
   app.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const n=$('#nombre').value.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^| )(.)/g,(m,a,l)=>a+may(l)),k=plano(n);if(n.length<2)return;mem.chicos[k]||={plumas:0,sabe:{}};if(OIDO)mem.oido=$('#permiso').checked;Object.assign(mem.chicos[k],{nombre:n,edad:$('#edad').value||mem.chicos[k].edad||''});guardar();entrar(k)});
   fetch(API+'pepe-numeros').then(r=>r.json()).then(d=>{const c=$('#contador');if(c&&d.personas>1)c.textContent=`Pepe ya se usó en ${d.personas.toLocaleString('es-AR')} teléfonos y computadoras.`}).catch(()=>{})}
 
