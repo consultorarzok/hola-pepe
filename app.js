@@ -29,7 +29,7 @@ async function decir(lista,pausa=180){
   callar();const mio=turno;audio();
   for(const x of [].concat(typeof lista==='string'?[lista]:lista)){
     const [k,i=0,al]=Array.isArray(x)?x:[x];
-    try{const b=await traer((k.includes("/")?k:`audio/${k}.mp3`)+"?v=4");if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
+    try{const b=await traer((k.includes("/")?k:`audio/${k}.mp3`)+"?v=5");if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
     if(mio!==turno)return false;await espera(pausa);if(mio!==turno)return false}
   return true}
 async function decirNombre(cual){ // "hola" o "bravo": voz grabada si el nombre es común; si no, la voz del aparato
@@ -38,9 +38,9 @@ async function decirNombre(cual){ // "hola" o "bravo": voz grabada si el nombre 
   if(!window.speechSynthesis)return decir(cual==='hola'?'h-hola':'h-bien1');
   callar();const mio=turno;return new Promise(ok=>{const u=new SpeechSynthesisUtterance(cual==='hola'?`¡Hola, ${n}!`:`¡Muy bien, ${n}!`);const v=speechSynthesis.getVoices();u.lang='es-AR';u.voice=v.find(x=>/es[-_]AR/i.test(x.lang))||v.find(x=>/es[-_](419|MX|US)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null;u.rate=.9;u.onend=u.onerror=()=>ok(mio===turno);speechSynthesis.speak(u);setTimeout(()=>ok(mio===turno),4000)})}
 /* Consigna de cada pantalla: la repite la oreja, tocar a Pepe o, una sola vez, 8 segundos sin tocar nada */
-let consigna=null,ocio;
-async function guiar(f){consigna=f;clearTimeout(ocio);const r=await f();if(consigna===f){clearTimeout(ocio);ocio=setTimeout(()=>{if(consigna===f&&!flujo)f()},8000)}return r}
-const repetir=()=>{clearTimeout(ocio);if(!flujo)consigna?.()};
+let consigna=null,ocio,ocupado=false;
+async function guiar(f){consigna=f;clearTimeout(ocio);const r=await f();if(consigna===f&&r!==false&&!ocupado){clearTimeout(ocio);ocio=setTimeout(()=>{if(consigna===f&&!flujo&&!ocupado)f()},8000)}return r}
+const repetir=()=>{clearTimeout(ocio);if(!flujo&&!ocupado)consigna?.()};
 $('#b-oir').addEventListener('click',repetir);$('#pepe').addEventListener('click',repetir);addEventListener('pointerdown',()=>clearTimeout(ocio),true);
 const saltar=()=>{const p=$('#pepe');p.classList.remove('salta');void p.getBoundingClientRect();p.classList.add('salta')};
 
@@ -76,7 +76,7 @@ const dib=i=>`<img class="dibujo" src="img/${i}.svg" alt="">`;
 
 /* ---------- Pantallas ---------- */
 let limpiar=null;
-function pantalla(titulo,html,clase=''){callar();cortarMic();limpiar?.();limpiar=null;consigna=null;clearTimeout(ocio);$('#barra').hidden=!titulo;$('#titulo').textContent=titulo||'';$('#escena').hidden=false;app.className=clase;app.innerHTML=html;scrollTo(0,0);pluma(0)}
+function pantalla(titulo,html,clase=''){callar();cortarMic();limpiar?.();limpiar=null;consigna=null;ocupado=false;clearTimeout(ocio);$('#barra').hidden=!titulo;$('#titulo').textContent=titulo||'';$('#escena').hidden=false;app.className=clase;app.innerHTML=html;scrollTo(0,0);pluma(0)}
 function pluma(n=1){const y=yo();if(!y)return;y.plumas=(y.plumas||0)+n;$('#plumas b').textContent=y.plumas;if(n)guardar()}
 const clic=(s,f)=>app.querySelectorAll(s).forEach(b=>b.addEventListener('click',e=>f(b,e)));
 
@@ -192,10 +192,10 @@ function serie(pasos,titulo,volver=inicio,esHoy=false){let i=0;const ver=()=>{if
 /* Botón de micrófono: abre, avisa cuando ya escucha, corta solo y entrega la grabación */
 function usarMic(mic,alFin){mic.onclick=async()=>{if(flujo){cortarMic();return}const av=t=>{const a=$('#av');if(a&&mic.isConnected)a.textContent=t},txt=t=>mic.querySelector('span').textContent=t;consigna&&clearTimeout(ocio);
     if(!navigator.mediaDevices||!window.MediaRecorder){av('Este navegador no deja grabar. Igual pueden decirla en voz alta y tocar «Seguir».');return}
-    mic.disabled=true;
+    mic.disabled=true;ocupado=true;clearTimeout(ocio);
     try{const b=await grabar(()=>{mic.disabled=false;mic.classList.add('graba');txt('Te escucho');av('')});if(!mic.isConnected)return;mic.classList.remove('graba');txt('Hablar');mic.disabled=true;await alFin(b)}
     catch(e){cortarMic();av(e.name==='NotAllowedError'?'Falta el permiso del micrófono. Un adulto puede darlo desde el candado de la dirección.':'No pude usar el micrófono. Igual pueden decirla en voz alta y tocar «Seguir».')}
-    mic.classList.remove('graba');txt('Hablar');mic.disabled=false}}
+    if(!mic.isConnected)return;ocupado=false;mic.classList.remove('graba');txt('Hablar');mic.disabled=false}}
 const PISTAS={k:'pk',s:'ps',f:'pf',l:'pl',t:'pt',p:'pp',C:'pch',x:'pj'};
 function practicar(caja,tipo,x,sig,facil){
   const clave=tipo==='letra'?'l-'+x.id:tipo==='palabra'?'p-'+x.id:x.id,y=yo();let voz=null,no=0,duda=0,mudo=0,listo=false;
