@@ -7,7 +7,7 @@ nu/be:cloud mo/no:monkey ca/ma:bed ca/sa:house fo/ca:seal so/pa:pot-of-food u/va
 ta/za:hot-beverage mo/ño:ribbon au/to:automobile po/llo:baby-chick lla/ve:key que/so:cheese-wedge yo/yó:yo-yo hie/lo:ice sa/po:frog""")
 palabras+=P(2,"""pe/lo/ta:soccer-ball to/ma/te:tomato ba/na/na:banana pa/lo/ma:dove ca/mi/sa:t-shirt ga/lle/ta:cookie co/ne/jo:rabbit ca/ba/llo:horse
 za/pa/to:mans-shoe he/la/do:soft-ice-cream a/na/ná:pineapple cu/cha/ra:spoon ba/lle/na:spouting-whale co/he/te:rocket a/vión:airplane ca/mión:delivery-truck li/món:lemon
-ji/ra/fa:giraffe pe/ra:pear pe/rro:dog ra/tón:mouse chan/cho:pig ro/bot:robot i/gua/na:lizard ta/xi:taxi le/ón:lion pal/ta:avocado re/ga/lo:wrapped-gift""")
+ji/ra/fa:giraffe pe/ra:pear pe/rro:dog ra/tón:mouse chan/cho:pig ro/bot:robot i/gua/na:lizard le/ón:lion pal/ta:avocado re/ga/lo:wrapped-gift""")
 palabras+=P(3,"""e/le/fan/te:elephant ma/ri/po/sa:butterfly tor/tu/ga:turtle ti/bu/rón:shark a/ra/ña:spider gui/ta/rra:guitar za/na/ho/ria:carrot cho/co/la/te:chocolate-bar
 te/lé/fo/no:telephone te/le/vi/sor:television tam/bor:drum pa/ra/guas:umbrella tren:locomotive flor:blossom pla/to:fork-and-knife-with-plate li/bro:open-book glo/bo:balloon
 ti/gre:tiger cho/clo:ear-of-corn fru/ti/lla:strawberry""")
@@ -21,7 +21,7 @@ L=[("A","a","avion",1,"a","Abrí bien grande la boca, como en el médico."),("E"
 ("R","erre","raton",4,"r","La lengua vibra arriba, como un motor. Es de las que más tarda en salir: tranquilo."),("RR","doble erre","perro",4,"r","Como el motor de una moto, con mucho aire.")]
 letras=[]
 W={p['id']:p for p in palabras}
-extra={"kiwi":("kiwi","kiwi-fruit"),"waffle":("wafle","waffle"),"mono-":("moño","ribbon")}
+extra={"taxi":("taxi","taxi"),"kiwi":("kiwi","kiwi-fruit"),"waffle":("wafle","waffle"),"mono-":("moño","ribbon")}
 for l,nom,w,e,b,pista in L:
     t,i=extra[w] if w in extra else (W[w]['t'],W[w]['i'])
     letras.append(dict(id=slug(l),l=l,nom=nom,p=t,i=i,e=e,b=b,pista=pista,di=f"La letra {nom}, como en {t}."))

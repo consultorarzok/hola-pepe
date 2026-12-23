@@ -14,7 +14,7 @@ Práctica del habla para nenes y nenas a los que les cuesta hablar (desde los 6 
 | Mi nido | Las palabras que ya practicó. |
 | Letras | El abecedario ordenado por dificultad, con CH, LL y RR. |
 | Juntar | Consonante + vocal, hasta las trabadas (pla, bra, tre). |
-| Palabras y Difíciles | 93 palabras con dibujo, separadas en sílabas que suenan al tocarlas. |
+| Palabras y Difíciles | 92 palabras con dibujo, separadas en sílabas que suenan al tocarlas. |
 | Frases | De «El pato toma sopa» a los tres tristes tigres. |
 | Espejo y respirar | Copiar la boca con la cámara, y calmarse antes de empezar. |
 | Para la familia | Cómo acompañar, cuándo consultar, y elegir el sonido a practicar. |
@@ -40,6 +40,7 @@ HTML, CSS y JavaScript sin dependencias. Voces grabadas con ElevenLabs; los nomb
 
 ```bash
 python3 herramientas/armar_contenido.py   # letras, sílabas, palabras y frases
+python3 herramientas/grabar_silabas.py      # sílabas: graba, controla el sonido y arma (ver el archivo)
 python3 herramientas/grabar.py            # graba lo que falte y corta por sílabas
 python3 herramientas/grabar_nombres.py    # nombres comunes
 node herramientas/probar.js capturas grande  # también: chico, menus; prueba completa en un celular simulado

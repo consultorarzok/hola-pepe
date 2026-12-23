@@ -20,6 +20,8 @@ for w in C['palabras']:
 for f in C['frases']: T[f['id']]=(f['t'],0,.85)
 for k,t in C['pepe'].items(): T['h-'+k]=(t,0,.95)
 for k,t in C['son'].items(): T['a-'+k]=(fon(t),0,.9)
+HECHAS=json.load(open('herramientas/cortes_silabas.json')) # las arma grabar_silabas.py
+for k in HECHAS: T.pop(k,None)
 def ff(*a): return subprocess.run(['ffmpeg','-hide_banner','-y',*a],capture_output=True,text=True).stderr
 def tramos(f,db):
     s=ff('-i',f,'-af',f'silencedetect=noise={db}dB:d=0.11','-f','null','-')
@@ -52,6 +54,6 @@ with cf.ThreadPoolExecutor(2) as ex:
     for k,c,i in ex.map(hacer,T):
         if c is None: mal.append(k)
         cor[k]=c
-C['cortes']=cor;json.dump({k:v[0] for k,v in T.items()},open('herramientas/textos.json','w'),ensure_ascii=False,indent=0)
+cor.update(HECHAS);C['cortes']=cor;json.dump({k:v[0] for k,v in T.items()},open('herramientas/textos.json','w'),ensure_ascii=False,indent=0)
 open('contenido.js','w').write('// Generado por herramientas/grabar.py. No editar a mano.\nwindow.CONTENIDO='+json.dumps(C,ensure_ascii=False,separators=(',',':'))+';\n')
 print('caracteres del guion:',sum(len(v[0]) for v in T.values()),'archivos:',len(T),'sin cortar:',mal)
