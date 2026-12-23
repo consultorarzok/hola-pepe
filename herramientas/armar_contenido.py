@@ -39,5 +39,21 @@ casi1="¡Estuviste cerquita! Probamos de nuevo otro día.",casi2="¡Buen intento
 toca="Tocá las sílabas en orden.",otra="Mmm, esa no va todavía. Probá con otra.",armaste="¡Armaste la palabra!",junta="Tocá una letra y después una vocal. ¡Vamos a juntarlas!",
 tunombre="¡Estas son las letras de tu nombre!",dificil="Esta es larga. Vamos despacito, de a un pedacito.",aire="Tomamos aire despacito... y lo soltamos.",
 fin="¡Listo por hoy! Practicaste un montón. Mañana seguimos.",espejo="Mirate en el espejo y mirá cómo se mueve tu boca.",loro="¡Prrr! ¡Pepe quiere papa!")
-json.dump(dict(letras=letras,silabas=silabas,palabras=palabras,frases=frases,pepe=pepe),open('contenido.base.json','w'),ensure_ascii=False,indent=1)
+
+son=dict(a="Esta es la a. Boca bien grande:",e="Esta es la e. Boca un poquito abierta:",i="Esta es la i. Sonrisa larga:",o="Esta es la o. Labios redonditos:",u="Esta es la u. Labios de besito:",
+umuda="Esta es la u. Acá está calladita: no suena.",h="Esta es la hache. Acá está calladita: no suena.",emuda="Esta es la e. Acá está calladita: no suena.",
+b="Esta es la be larga. Acá suena:",v="Esta es la ve corta. Acá suena:",c="Esta es la ce. Acá suena:",d="Esta es la de. Acá suena:",f="Esta es la efe. Acá suena:",g="Esta es la ge. Acá suena:",j="Esta es la jota. Acá suena:",k="Esta es la ka. Acá suena:",l="Esta es la ele. Acá suena:",m="Esta es la eme. Acá suena:",n="Esta es la ene. Acá suena:",nh="Esta es la eñe. Acá suena:",p="Esta es la pe. Acá suena:",q="Esta es la cu. Acá suena:",r="Esta es la erre. Acá suena:",s="Esta es la ese. Acá suena:",t="Esta es la te. Acá suena:",w="Esta es la doble ve. Acá suena parecido a la u.",x="Esta es la equis. Son dos sonidos juntitos, como en taxi.",y="Esta es la ye. Acá suena:",yvocal="Esta es la ye. Acá suena como la i.",z="Esta es la zeta. Acá suena como la ese:",
+ch="Estas dos van juntas: la che. Acá suena:",ll="Estas dos van juntas: la elle. Acá suena:",rr="Estas dos van juntas. Suenan fuerte, como un motor:",sh="Estas dos van juntas. Suenan como cuando pedimos silencio.",ph="Estas dos van juntas. Suenan como la efe.",
+corta="Acá suena cortita.",doble="Hay dos iguales. Suenan una sola vez.",especial="Esta letra es especial en tu nombre. Escuchá:")
+pepe.update(nom0="¡Tu nombre! Vamos letra por letra.",nom1="Ahora, todo junto.",nom2="¿Me lo decís vos?",
+mision="¡Hola! ¿Me ayudás a llenar mi nido de palabras?",cual="¿Cuál dije? Tocá el dibujo.",cualsi="¡Sí! ¡Qué buen oído!",cualno="Escuchá otra vez.",elegi="¿Qué palabra llevamos al nido? Elegí una.",
+decila="Ahora decila vos. Tocá el botón rojo y hablá.",teescucho="Te escucho.",si1="¡Te entendí! ¡Muy bien dicha!",si2="¡Sí! ¡Te salió!",si3="¡Clarito, clarito!",
+no1="Yo escuché otra cosa. Escuchá:",no2="Esta es difícil. La decimos juntos:",probamos="¿Probamos?",modelo="¡Bien! Escuchá cómo la digo yo:",duda1="Uy, mis orejas de loro no escucharon bien. ¿Me la decís de nuevo?",duda2="¡Gracias por probar! Yo la digo así:",silencio="No te escuché. Acercate un poquito y probá otra vez.",
+nido="¡Al nido!",frase="Ahora, una frase. Escuchá y decila conmigo.",proba="Ahora vos.",descanso="Descansamos un ratito. Cuando quieras, seguimos.",
+mjugar="Jugar.",mnombre="Mi nombre.",mnido="Mi nido.",mmas="Más juegos.",palmas="Lo decimos con palmas.",
+falta="Le faltó un pedacito. Escuchá los pedacitos:",pk="La puntita de la lengua queda abajo, dormida.",ps="Dientes juntos, y soplamos como una viborita.",pf="Los dientes tocan el labio, y soplamos.",pl="La lengua va arriba, y se queda quietita.",pt="La lengua toca atrás de los dientes, y sale rápido.",pp="Los labios se juntan, y se abren.",pch="Labios para adelante, como un tren.",pj="El aire sale de la garganta, como empañando un vidrio.")
+import random
+PAR=[('boca','foca'),('pato','gato'),('coco','foco'),('casa','cama'),('mono','monho'),('pato','plato'),('casa','taza'),('pera','perro'),('mono','mano'),('foca','vaca'),('oso','sol'),('luna','uva'),('sapo','zapato'),('conejo','cangrejo')]
+for a,b in PAR: assert a in W and b in W,(a,b)
+json.dump(dict(son=son,pares=PAR,letras=letras,silabas=silabas,palabras=palabras,frases=frases,pepe=pepe),open('contenido.base.json','w'),ensure_ascii=False,indent=1)
 print(len(letras),len(silabas),len(palabras),len(frases),len(pepe))

@@ -19,6 +19,7 @@ for w in C['palabras']:
     if len(w['s'])>1: T['c-'+w['id']]=(lista(w['s']),len(w['s']),.85)
 for f in C['frases']: T[f['id']]=(f['t'],0,.85)
 for k,t in C['pepe'].items(): T['h-'+k]=(t,0,.95)
+for k,t in C['son'].items(): T['a-'+k]=(fon(t),0,.9)
 def ff(*a): return subprocess.run(['ffmpeg','-hide_banner','-y',*a],capture_output=True,text=True).stderr
 def tramos(f,db):
     s=ff('-i',f,'-af',f'silencedetect=noise={db}dB:d=0.11','-f','null','-')
