@@ -1,0 +1,1806 @@
+{
+ "letras": [
+  {
+   "id": "a",
+   "l": "A",
+   "nom": "a",
+   "p": "avión",
+   "i": "airplane",
+   "e": 1,
+   "b": "a",
+   "pista": "Abrí bien grande la boca, como en el médico.",
+   "di": "La letra a, como en avión."
+  },
+  {
+   "id": "e",
+   "l": "E",
+   "nom": "e",
+   "p": "elefante",
+   "i": "elephant",
+   "e": 1,
+   "b": "e",
+   "pista": "Boca un poquito abierta, como sonriendo.",
+   "di": "La letra e, como en elefante."
+  },
+  {
+   "id": "i",
+   "l": "I",
+   "nom": "i",
+   "p": "iguana",
+   "i": "lizard",
+   "e": 1,
+   "b": "i",
+   "pista": "Sonrisa bien larga, dientes casi juntos.",
+   "di": "La letra i, como en iguana."
+  },
+  {
+   "id": "o",
+   "l": "O",
+   "nom": "o",
+   "p": "oso",
+   "i": "bear",
+   "e": 1,
+   "b": "o",
+   "pista": "Labios redonditos, como una rosquita.",
+   "di": "La letra o, como en oso."
+  },
+  {
+   "id": "u",
+   "l": "U",
+   "nom": "u",
+   "p": "uva",
+   "i": "grapes",
+   "e": 1,
+   "b": "u",
+   "pista": "Labios para adelante, como un besito.",
+   "di": "La letra u, como en uva."
+  },
+  {
+   "id": "m",
+   "l": "M",
+   "nom": "eme",
+   "p": "mano",
+   "i": "raised-hand",
+   "e": 2,
+   "b": "labios",
+   "pista": "Labios juntos y que haga cosquillas en la nariz: mmm.",
+   "di": "La letra eme, como en mano."
+  },
+  {
+   "id": "p",
+   "l": "P",
+   "nom": "pe",
+   "p": "pato",
+   "i": "duck",
+   "e": 2,
+   "b": "labios",
+   "pista": "Labios juntos y que explote el aire: ¡pa!",
+   "di": "La letra pe, como en pato."
+  },
+  {
+   "id": "t",
+   "l": "T",
+   "nom": "te",
+   "p": "tomate",
+   "i": "tomato",
+   "e": 2,
+   "b": "dientes",
+   "pista": "La lengua toca atrás de los dientes de arriba y sale rápido.",
+   "di": "La letra te, como en tomate."
+  },
+  {
+   "id": "n",
+   "l": "N",
+   "nom": "ene",
+   "p": "nube",
+   "i": "cloud",
+   "e": 2,
+   "b": "dientes",
+   "pista": "La lengua arriba, atrás de los dientes, y el aire sale por la nariz.",
+   "di": "La letra ene, como en nube."
+  },
+  {
+   "id": "b",
+   "l": "B",
+   "nom": "be larga",
+   "p": "banana",
+   "i": "banana",
+   "e": 2,
+   "b": "labios",
+   "pista": "Labios juntos y suavecito, con voz.",
+   "di": "La letra be larga, como en banana."
+  },
+  {
+   "id": "l",
+   "l": "L",
+   "nom": "ele",
+   "p": "luna",
+   "i": "crescent-moon",
+   "e": 3,
+   "b": "dientes",
+   "pista": "La punta de la lengua arriba y quietita: lll.",
+   "di": "La letra ele, como en luna."
+  },
+  {
+   "id": "s",
+   "l": "S",
+   "nom": "ese",
+   "p": "sol",
+   "i": "sun",
+   "e": 3,
+   "b": "s",
+   "pista": "Dientes juntos y dejá salir el aire, como una víbora: sss.",
+   "di": "La letra ese, como en sol."
+  },
+  {
+   "id": "c",
+   "l": "C",
+   "nom": "ce",
+   "p": "casa",
+   "i": "house",
+   "e": 3,
+   "b": "atras",
+   "pista": "La lengua empuja desde el fondo, con la boca abierta.",
+   "di": "La letra ce, como en casa."
+  },
+  {
+   "id": "d",
+   "l": "D",
+   "nom": "de",
+   "p": "dedo",
+   "i": "backhand-index-pointing-up",
+   "e": 3,
+   "b": "dientes",
+   "pista": "La punta de la lengua toca apenitas los dientes.",
+   "di": "La letra de, como en dedo."
+  },
+  {
+   "id": "f",
+   "l": "F",
+   "nom": "efe",
+   "p": "foca",
+   "i": "seal",
+   "e": 3,
+   "b": "f",
+   "pista": "Los dientes de arriba tocan el labio de abajo y soplás: fff.",
+   "di": "La letra efe, como en foca."
+  },
+  {
+   "id": "g",
+   "l": "G",
+   "nom": "ge",
+   "p": "gato",
+   "i": "cat",
+   "e": 3,
+   "b": "atras",
+   "pista": "Desde el fondo de la boca, suavecito y con voz.",
+   "di": "La letra ge, como en gato."
+  },
+  {
+   "id": "j",
+   "l": "J",
+   "nom": "jota",
+   "p": "jirafa",
+   "i": "giraffe",
+   "e": 3,
+   "b": "atras",
+   "pista": "Aire desde la garganta, como empañando un vidrio.",
+   "di": "La letra jota, como en jirafa."
+  },
+  {
+   "id": "ch",
+   "l": "CH",
+   "nom": "che",
+   "p": "chancho",
+   "i": "pig",
+   "e": 3,
+   "b": "u",
+   "pista": "Labios para adelante, como un tren: ch, ch, ch.",
+   "di": "La letra che, como en chancho."
+  },
+  {
+   "id": "nh",
+   "l": "Ñ",
+   "nom": "eñe",
+   "p": "moño",
+   "i": "ribbon",
+   "e": 3,
+   "b": "dientes",
+   "pista": "La panza de la lengua toca el techo de la boca.",
+   "di": "La letra eñe, como en moño."
+  },
+  {
+   "id": "ll",
+   "l": "LL",
+   "nom": "elle",
+   "p": "llave",
+   "i": "key",
+   "e": 3,
+   "b": "u",
+   "pista": "Labios un poquito para adelante, con voz.",
+   "di": "La letra elle, como en llave."
+  },
+  {
+   "id": "y",
+   "l": "Y",
+   "nom": "ye",
+   "p": "yoyó",
+   "i": "yo-yo",
+   "e": 3,
+   "b": "u",
+   "pista": "Suena igual que la elle: yo-yó.",
+   "di": "La letra ye, como en yoyó."
+  },
+  {
+   "id": "v",
+   "l": "V",
+   "nom": "ve corta",
+   "p": "vaca",
+   "i": "cow",
+   "e": 3,
+   "b": "labios",
+   "pista": "En la Argentina suena igual que la be larga.",
+   "di": "La letra ve corta, como en vaca."
+  },
+  {
+   "id": "z",
+   "l": "Z",
+   "nom": "zeta",
+   "p": "zapato",
+   "i": "mans-shoe",
+   "e": 3,
+   "b": "s",
+   "pista": "En la Argentina suena igual que la ese.",
+   "di": "La letra zeta, como en zapato."
+  },
+  {
+   "id": "q",
+   "l": "Q",
+   "nom": "cu",
+   "p": "queso",
+   "i": "cheese-wedge",
+   "e": 3,
+   "b": "atras",
+   "pista": "Siempre va con su amiga la u: que, qui.",
+   "di": "La letra cu, como en queso."
+  },
+  {
+   "id": "h",
+   "l": "H",
+   "nom": "hache",
+   "p": "helado",
+   "i": "soft-ice-cream",
+   "e": 3,
+   "b": "a",
+   "pista": "¡La hache es muda! Decí la vocal que sigue.",
+   "di": "La letra hache, como en helado."
+  },
+  {
+   "id": "k",
+   "l": "K",
+   "nom": "ka",
+   "p": "kiwi",
+   "i": "kiwi-fruit",
+   "e": 3,
+   "b": "atras",
+   "pista": "Suena fuerte, desde el fondo de la boca.",
+   "di": "La letra ka, como en kiwi."
+  },
+  {
+   "id": "x",
+   "l": "X",
+   "nom": "equis",
+   "p": "taxi",
+   "i": "taxi",
+   "e": 3,
+   "b": "s",
+   "pista": "Son dos sonidos juntos: c y s.",
+   "di": "La letra equis, como en taxi."
+  },
+  {
+   "id": "w",
+   "l": "W",
+   "nom": "doble ve",
+   "p": "wafle",
+   "i": "waffle",
+   "e": 3,
+   "b": "u",
+   "pista": "Labios redonditos, como un besito.",
+   "di": "La letra doble ve, como en wafle."
+  },
+  {
+   "id": "r",
+   "l": "R",
+   "nom": "erre",
+   "p": "ratón",
+   "i": "mouse",
+   "e": 4,
+   "b": "r",
+   "pista": "La lengua vibra arriba, como un motor. Es de las que más tarda en salir: tranquilo.",
+   "di": "La letra erre, como en ratón."
+  },
+  {
+   "id": "rr",
+   "l": "RR",
+   "nom": "doble erre",
+   "p": "perro",
+   "i": "dog",
+   "e": 4,
+   "b": "r",
+   "pista": "Como el motor de una moto, con mucho aire.",
+   "di": "La letra doble erre, como en perro."
+  }
+ ],
+ "silabas": [
+  {
+   "id": "s-vocales",
+   "l": "Vocales",
+   "g": 1,
+   "s": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+   ]
+  },
+  {
+   "id": "s-m",
+   "l": "M",
+   "g": 1,
+   "s": [
+    "ma",
+    "me",
+    "mi",
+    "mo",
+    "mu"
+   ]
+  },
+  {
+   "id": "s-p",
+   "l": "P",
+   "g": 1,
+   "s": [
+    "pa",
+    "pe",
+    "pi",
+    "po",
+    "pu"
+   ]
+  },
+  {
+   "id": "s-t",
+   "l": "T",
+   "g": 1,
+   "s": [
+    "ta",
+    "te",
+    "ti",
+    "to",
+    "tu"
+   ]
+  },
+  {
+   "id": "s-n",
+   "l": "N",
+   "g": 1,
+   "s": [
+    "na",
+    "ne",
+    "ni",
+    "no",
+    "nu"
+   ]
+  },
+  {
+   "id": "s-b",
+   "l": "B",
+   "g": 1,
+   "s": [
+    "ba",
+    "be",
+    "bi",
+    "bo",
+    "bu"
+   ]
+  },
+  {
+   "id": "s-l",
+   "l": "L",
+   "g": 2,
+   "s": [
+    "la",
+    "le",
+    "li",
+    "lo",
+    "lu"
+   ]
+  },
+  {
+   "id": "s-s",
+   "l": "S",
+   "g": 2,
+   "s": [
+    "sa",
+    "se",
+    "si",
+    "so",
+    "su"
+   ]
+  },
+  {
+   "id": "s-d",
+   "l": "D",
+   "g": 2,
+   "s": [
+    "da",
+    "de",
+    "di",
+    "do",
+    "du"
+   ]
+  },
+  {
+   "id": "s-f",
+   "l": "F",
+   "g": 2,
+   "s": [
+    "fa",
+    "fe",
+    "fi",
+    "fo",
+    "fu"
+   ]
+  },
+  {
+   "id": "s-c",
+   "l": "C / Q",
+   "g": 2,
+   "s": [
+    "ca",
+    "que",
+    "qui",
+    "co",
+    "cu"
+   ]
+  },
+  {
+   "id": "s-g",
+   "l": "G",
+   "g": 2,
+   "s": [
+    "ga",
+    "gue",
+    "gui",
+    "go",
+    "gu"
+   ]
+  },
+  {
+   "id": "s-j",
+   "l": "J",
+   "g": 2,
+   "s": [
+    "ja",
+    "je",
+    "ji",
+    "jo",
+    "ju"
+   ]
+  },
+  {
+   "id": "s-ch",
+   "l": "CH",
+   "g": 2,
+   "s": [
+    "cha",
+    "che",
+    "chi",
+    "cho",
+    "chu"
+   ]
+  },
+  {
+   "id": "s-ll",
+   "l": "LL",
+   "g": 2,
+   "s": [
+    "lla",
+    "lle",
+    "lli",
+    "llo",
+    "llu"
+   ]
+  },
+  {
+   "id": "s-nh",
+   "l": "Ñ",
+   "g": 2,
+   "s": [
+    "ña",
+    "ñe",
+    "ñi",
+    "ño",
+    "ñu"
+   ]
+  },
+  {
+   "id": "s-r-suave",
+   "l": "R suave",
+   "g": 3,
+   "s": [
+    "ara",
+    "ere",
+    "iri",
+    "oro",
+    "uru"
+   ]
+  },
+  {
+   "id": "s-r",
+   "l": "R fuerte",
+   "g": 3,
+   "s": [
+    "ra",
+    "re",
+    "ri",
+    "ro",
+    "ru"
+   ]
+  },
+  {
+   "id": "s-pl",
+   "l": "PL",
+   "g": 4,
+   "s": [
+    "pla",
+    "ple",
+    "pli",
+    "plo",
+    "plu"
+   ]
+  },
+  {
+   "id": "s-bl",
+   "l": "BL",
+   "g": 4,
+   "s": [
+    "bla",
+    "ble",
+    "bli",
+    "blo",
+    "blu"
+   ]
+  },
+  {
+   "id": "s-cl",
+   "l": "CL",
+   "g": 4,
+   "s": [
+    "cla",
+    "cle",
+    "cli",
+    "clo",
+    "clu"
+   ]
+  },
+  {
+   "id": "s-fl",
+   "l": "FL",
+   "g": 4,
+   "s": [
+    "fla",
+    "fle",
+    "fli",
+    "flo",
+    "flu"
+   ]
+  },
+  {
+   "id": "s-gl",
+   "l": "GL",
+   "g": 4,
+   "s": [
+    "gla",
+    "gle",
+    "gli",
+    "glo",
+    "glu"
+   ]
+  },
+  {
+   "id": "s-pr",
+   "l": "PR",
+   "g": 4,
+   "s": [
+    "pra",
+    "pre",
+    "pri",
+    "pro",
+    "pru"
+   ]
+  },
+  {
+   "id": "s-br",
+   "l": "BR",
+   "g": 4,
+   "s": [
+    "bra",
+    "bre",
+    "bri",
+    "bro",
+    "bru"
+   ]
+  },
+  {
+   "id": "s-tr",
+   "l": "TR",
+   "g": 4,
+   "s": [
+    "tra",
+    "tre",
+    "tri",
+    "tro",
+    "tru"
+   ]
+  },
+  {
+   "id": "s-dr",
+   "l": "DR",
+   "g": 4,
+   "s": [
+    "dra",
+    "dre",
+    "dri",
+    "dro",
+    "dru"
+   ]
+  },
+  {
+   "id": "s-cr",
+   "l": "CR",
+   "g": 4,
+   "s": [
+    "cra",
+    "cre",
+    "cri",
+    "cro",
+    "cru"
+   ]
+  },
+  {
+   "id": "s-fr",
+   "l": "FR",
+   "g": 4,
+   "s": [
+    "fra",
+    "fre",
+    "fri",
+    "fro",
+    "fru"
+   ]
+  },
+  {
+   "id": "s-gr",
+   "l": "GR",
+   "g": 4,
+   "s": [
+    "gra",
+    "gre",
+    "gri",
+    "gro",
+    "gru"
+   ]
+  }
+ ],
+ "palabras": [
+  {
+   "id": "pato",
+   "t": "pato",
+   "s": [
+    "pa",
+    "to"
+   ],
+   "i": "duck",
+   "n": 1
+  },
+  {
+   "id": "mano",
+   "t": "mano",
+   "s": [
+    "ma",
+    "no"
+   ],
+   "i": "raised-hand",
+   "n": 1
+  },
+  {
+   "id": "gato",
+   "t": "gato",
+   "s": [
+    "ga",
+    "to"
+   ],
+   "i": "cat",
+   "n": 1
+  },
+  {
+   "id": "luna",
+   "t": "luna",
+   "s": [
+    "lu",
+    "na"
+   ],
+   "i": "crescent-moon",
+   "n": 1
+  },
+  {
+   "id": "dedo",
+   "t": "dedo",
+   "s": [
+    "de",
+    "do"
+   ],
+   "i": "backhand-index-pointing-up",
+   "n": 1
+  },
+  {
+   "id": "boca",
+   "t": "boca",
+   "s": [
+    "bo",
+    "ca"
+   ],
+   "i": "mouth",
+   "n": 1
+  },
+  {
+   "id": "vaca",
+   "t": "vaca",
+   "s": [
+    "va",
+    "ca"
+   ],
+   "i": "cow",
+   "n": 1
+  },
+  {
+   "id": "oso",
+   "t": "oso",
+   "s": [
+    "o",
+    "so"
+   ],
+   "i": "bear",
+   "n": 1
+  },
+  {
+   "id": "nube",
+   "t": "nube",
+   "s": [
+    "nu",
+    "be"
+   ],
+   "i": "cloud",
+   "n": 1
+  },
+  {
+   "id": "mono",
+   "t": "mono",
+   "s": [
+    "mo",
+    "no"
+   ],
+   "i": "monkey",
+   "n": 1
+  },
+  {
+   "id": "cama",
+   "t": "cama",
+   "s": [
+    "ca",
+    "ma"
+   ],
+   "i": "bed",
+   "n": 1
+  },
+  {
+   "id": "casa",
+   "t": "casa",
+   "s": [
+    "ca",
+    "sa"
+   ],
+   "i": "house",
+   "n": 1
+  },
+  {
+   "id": "foca",
+   "t": "foca",
+   "s": [
+    "fo",
+    "ca"
+   ],
+   "i": "seal",
+   "n": 1
+  },
+  {
+   "id": "sopa",
+   "t": "sopa",
+   "s": [
+    "so",
+    "pa"
+   ],
+   "i": "pot-of-food",
+   "n": 1
+  },
+  {
+   "id": "uva",
+   "t": "uva",
+   "s": [
+    "u",
+    "va"
+   ],
+   "i": "grapes",
+   "n": 1
+  },
+  {
+   "id": "sol",
+   "t": "sol",
+   "s": [
+    "sol"
+   ],
+   "i": "sun",
+   "n": 1
+  },
+  {
+   "id": "pan",
+   "t": "pan",
+   "s": [
+    "pan"
+   ],
+   "i": "bread",
+   "n": 1
+  },
+  {
+   "id": "foco",
+   "t": "foco",
+   "s": [
+    "fo",
+    "co"
+   ],
+   "i": "light-bulb",
+   "n": 1
+  },
+  {
+   "id": "huevo",
+   "t": "huevo",
+   "s": [
+    "hue",
+    "vo"
+   ],
+   "i": "egg",
+   "n": 1
+  },
+  {
+   "id": "coco",
+   "t": "coco",
+   "s": [
+    "co",
+    "co"
+   ],
+   "i": "coconut",
+   "n": 1
+  },
+  {
+   "id": "taza",
+   "t": "taza",
+   "s": [
+    "ta",
+    "za"
+   ],
+   "i": "hot-beverage",
+   "n": 1
+  },
+  {
+   "id": "monho",
+   "t": "moño",
+   "s": [
+    "mo",
+    "ño"
+   ],
+   "i": "ribbon",
+   "n": 1
+  },
+  {
+   "id": "auto",
+   "t": "auto",
+   "s": [
+    "au",
+    "to"
+   ],
+   "i": "automobile",
+   "n": 1
+  },
+  {
+   "id": "pollo",
+   "t": "pollo",
+   "s": [
+    "po",
+    "llo"
+   ],
+   "i": "baby-chick",
+   "n": 1
+  },
+  {
+   "id": "llave",
+   "t": "llave",
+   "s": [
+    "lla",
+    "ve"
+   ],
+   "i": "key",
+   "n": 1
+  },
+  {
+   "id": "queso",
+   "t": "queso",
+   "s": [
+    "que",
+    "so"
+   ],
+   "i": "cheese-wedge",
+   "n": 1
+  },
+  {
+   "id": "yoyo",
+   "t": "yoyó",
+   "s": [
+    "yo",
+    "yó"
+   ],
+   "i": "yo-yo",
+   "n": 1
+  },
+  {
+   "id": "hielo",
+   "t": "hielo",
+   "s": [
+    "hie",
+    "lo"
+   ],
+   "i": "ice",
+   "n": 1
+  },
+  {
+   "id": "sapo",
+   "t": "sapo",
+   "s": [
+    "sa",
+    "po"
+   ],
+   "i": "frog",
+   "n": 1
+  },
+  {
+   "id": "pelota",
+   "t": "pelota",
+   "s": [
+    "pe",
+    "lo",
+    "ta"
+   ],
+   "i": "soccer-ball",
+   "n": 2
+  },
+  {
+   "id": "tomate",
+   "t": "tomate",
+   "s": [
+    "to",
+    "ma",
+    "te"
+   ],
+   "i": "tomato",
+   "n": 2
+  },
+  {
+   "id": "banana",
+   "t": "banana",
+   "s": [
+    "ba",
+    "na",
+    "na"
+   ],
+   "i": "banana",
+   "n": 2
+  },
+  {
+   "id": "paloma",
+   "t": "paloma",
+   "s": [
+    "pa",
+    "lo",
+    "ma"
+   ],
+   "i": "dove",
+   "n": 2
+  },
+  {
+   "id": "camisa",
+   "t": "camisa",
+   "s": [
+    "ca",
+    "mi",
+    "sa"
+   ],
+   "i": "t-shirt",
+   "n": 2
+  },
+  {
+   "id": "galleta",
+   "t": "galleta",
+   "s": [
+    "ga",
+    "lle",
+    "ta"
+   ],
+   "i": "cookie",
+   "n": 2
+  },
+  {
+   "id": "conejo",
+   "t": "conejo",
+   "s": [
+    "co",
+    "ne",
+    "jo"
+   ],
+   "i": "rabbit",
+   "n": 2
+  },
+  {
+   "id": "caballo",
+   "t": "caballo",
+   "s": [
+    "ca",
+    "ba",
+    "llo"
+   ],
+   "i": "horse",
+   "n": 2
+  },
+  {
+   "id": "zapato",
+   "t": "zapato",
+   "s": [
+    "za",
+    "pa",
+    "to"
+   ],
+   "i": "mans-shoe",
+   "n": 2
+  },
+  {
+   "id": "helado",
+   "t": "helado",
+   "s": [
+    "he",
+    "la",
+    "do"
+   ],
+   "i": "soft-ice-cream",
+   "n": 2
+  },
+  {
+   "id": "anana",
+   "t": "ananá",
+   "s": [
+    "a",
+    "na",
+    "ná"
+   ],
+   "i": "pineapple",
+   "n": 2
+  },
+  {
+   "id": "cuchara",
+   "t": "cuchara",
+   "s": [
+    "cu",
+    "cha",
+    "ra"
+   ],
+   "i": "spoon",
+   "n": 2
+  },
+  {
+   "id": "ballena",
+   "t": "ballena",
+   "s": [
+    "ba",
+    "lle",
+    "na"
+   ],
+   "i": "spouting-whale",
+   "n": 2
+  },
+  {
+   "id": "cohete",
+   "t": "cohete",
+   "s": [
+    "co",
+    "he",
+    "te"
+   ],
+   "i": "rocket",
+   "n": 2
+  },
+  {
+   "id": "avion",
+   "t": "avión",
+   "s": [
+    "a",
+    "vión"
+   ],
+   "i": "airplane",
+   "n": 2
+  },
+  {
+   "id": "camion",
+   "t": "camión",
+   "s": [
+    "ca",
+    "mión"
+   ],
+   "i": "delivery-truck",
+   "n": 2
+  },
+  {
+   "id": "limon",
+   "t": "limón",
+   "s": [
+    "li",
+    "món"
+   ],
+   "i": "lemon",
+   "n": 2
+  },
+  {
+   "id": "jirafa",
+   "t": "jirafa",
+   "s": [
+    "ji",
+    "ra",
+    "fa"
+   ],
+   "i": "giraffe",
+   "n": 2
+  },
+  {
+   "id": "pera",
+   "t": "pera",
+   "s": [
+    "pe",
+    "ra"
+   ],
+   "i": "pear",
+   "n": 2
+  },
+  {
+   "id": "perro",
+   "t": "perro",
+   "s": [
+    "pe",
+    "rro"
+   ],
+   "i": "dog",
+   "n": 2
+  },
+  {
+   "id": "raton",
+   "t": "ratón",
+   "s": [
+    "ra",
+    "tón"
+   ],
+   "i": "mouse",
+   "n": 2
+  },
+  {
+   "id": "silla",
+   "t": "silla",
+   "s": [
+    "si",
+    "lla"
+   ],
+   "i": "chair",
+   "n": 2
+  },
+  {
+   "id": "chancho",
+   "t": "chancho",
+   "s": [
+    "chan",
+    "cho"
+   ],
+   "i": "pig",
+   "n": 2
+  },
+  {
+   "id": "robot",
+   "t": "robot",
+   "s": [
+    "ro",
+    "bot"
+   ],
+   "i": "robot",
+   "n": 2
+  },
+  {
+   "id": "iguana",
+   "t": "iguana",
+   "s": [
+    "i",
+    "gua",
+    "na"
+   ],
+   "i": "lizard",
+   "n": 2
+  },
+  {
+   "id": "taxi",
+   "t": "taxi",
+   "s": [
+    "ta",
+    "xi"
+   ],
+   "i": "taxi",
+   "n": 2
+  },
+  {
+   "id": "leon",
+   "t": "león",
+   "s": [
+    "le",
+    "ón"
+   ],
+   "i": "lion",
+   "n": 2
+  },
+  {
+   "id": "palta",
+   "t": "palta",
+   "s": [
+    "pal",
+    "ta"
+   ],
+   "i": "avocado",
+   "n": 2
+  },
+  {
+   "id": "regalo",
+   "t": "regalo",
+   "s": [
+    "re",
+    "ga",
+    "lo"
+   ],
+   "i": "wrapped-gift",
+   "n": 2
+  },
+  {
+   "id": "elefante",
+   "t": "elefante",
+   "s": [
+    "e",
+    "le",
+    "fan",
+    "te"
+   ],
+   "i": "elephant",
+   "n": 3
+  },
+  {
+   "id": "mariposa",
+   "t": "mariposa",
+   "s": [
+    "ma",
+    "ri",
+    "po",
+    "sa"
+   ],
+   "i": "butterfly",
+   "n": 3
+  },
+  {
+   "id": "tortuga",
+   "t": "tortuga",
+   "s": [
+    "tor",
+    "tu",
+    "ga"
+   ],
+   "i": "turtle",
+   "n": 3
+  },
+  {
+   "id": "tiburon",
+   "t": "tiburón",
+   "s": [
+    "ti",
+    "bu",
+    "rón"
+   ],
+   "i": "shark",
+   "n": 3
+  },
+  {
+   "id": "aranha",
+   "t": "araña",
+   "s": [
+    "a",
+    "ra",
+    "ña"
+   ],
+   "i": "spider",
+   "n": 3
+  },
+  {
+   "id": "guitarra",
+   "t": "guitarra",
+   "s": [
+    "gui",
+    "ta",
+    "rra"
+   ],
+   "i": "guitar",
+   "n": 3
+  },
+  {
+   "id": "zanahoria",
+   "t": "zanahoria",
+   "s": [
+    "za",
+    "na",
+    "ho",
+    "ria"
+   ],
+   "i": "carrot",
+   "n": 3
+  },
+  {
+   "id": "chocolate",
+   "t": "chocolate",
+   "s": [
+    "cho",
+    "co",
+    "la",
+    "te"
+   ],
+   "i": "chocolate-bar",
+   "n": 3
+  },
+  {
+   "id": "telefono",
+   "t": "teléfono",
+   "s": [
+    "te",
+    "lé",
+    "fo",
+    "no"
+   ],
+   "i": "telephone",
+   "n": 3
+  },
+  {
+   "id": "televisor",
+   "t": "televisor",
+   "s": [
+    "te",
+    "le",
+    "vi",
+    "sor"
+   ],
+   "i": "television",
+   "n": 3
+  },
+  {
+   "id": "tambor",
+   "t": "tambor",
+   "s": [
+    "tam",
+    "bor"
+   ],
+   "i": "drum",
+   "n": 3
+  },
+  {
+   "id": "paraguas",
+   "t": "paraguas",
+   "s": [
+    "pa",
+    "ra",
+    "guas"
+   ],
+   "i": "umbrella",
+   "n": 3
+  },
+  {
+   "id": "tren",
+   "t": "tren",
+   "s": [
+    "tren"
+   ],
+   "i": "locomotive",
+   "n": 3
+  },
+  {
+   "id": "flor",
+   "t": "flor",
+   "s": [
+    "flor"
+   ],
+   "i": "blossom",
+   "n": 3
+  },
+  {
+   "id": "plato",
+   "t": "plato",
+   "s": [
+    "pla",
+    "to"
+   ],
+   "i": "fork-and-knife-with-plate",
+   "n": 3
+  },
+  {
+   "id": "libro",
+   "t": "libro",
+   "s": [
+    "li",
+    "bro"
+   ],
+   "i": "open-book",
+   "n": 3
+  },
+  {
+   "id": "globo",
+   "t": "globo",
+   "s": [
+    "glo",
+    "bo"
+   ],
+   "i": "balloon",
+   "n": 3
+  },
+  {
+   "id": "tigre",
+   "t": "tigre",
+   "s": [
+    "ti",
+    "gre"
+   ],
+   "i": "tiger",
+   "n": 3
+  },
+  {
+   "id": "choclo",
+   "t": "choclo",
+   "s": [
+    "cho",
+    "clo"
+   ],
+   "i": "ear-of-corn",
+   "n": 3
+  },
+  {
+   "id": "frutilla",
+   "t": "frutilla",
+   "s": [
+    "fru",
+    "ti",
+    "lla"
+   ],
+   "i": "strawberry",
+   "n": 3
+  },
+  {
+   "id": "bicicleta",
+   "t": "bicicleta",
+   "s": [
+    "bi",
+    "ci",
+    "cle",
+    "ta"
+   ],
+   "i": "bicycle",
+   "n": 4
+  },
+  {
+   "id": "dinosaurio",
+   "t": "dinosaurio",
+   "s": [
+    "di",
+    "no",
+    "sau",
+    "rio"
+   ],
+   "i": "t-rex",
+   "n": 4
+  },
+  {
+   "id": "cocodrilo",
+   "t": "cocodrilo",
+   "s": [
+    "co",
+    "co",
+    "dri",
+    "lo"
+   ],
+   "i": "crocodile",
+   "n": 4
+  },
+  {
+   "id": "helicoptero",
+   "t": "helicóptero",
+   "s": [
+    "he",
+    "li",
+    "cóp",
+    "te",
+    "ro"
+   ],
+   "i": "helicopter",
+   "n": 4
+  },
+  {
+   "id": "murcielago",
+   "t": "murciélago",
+   "s": [
+    "mur",
+    "cié",
+    "la",
+    "go"
+   ],
+   "i": "bat",
+   "n": 4
+  },
+  {
+   "id": "semaforo",
+   "t": "semáforo",
+   "s": [
+    "se",
+    "má",
+    "fo",
+    "ro"
+   ],
+   "i": "vertical-traffic-light",
+   "n": 4
+  },
+  {
+   "id": "rinoceronte",
+   "t": "rinoceronte",
+   "s": [
+    "ri",
+    "no",
+    "ce",
+    "ron",
+    "te"
+   ],
+   "i": "rhinoceros",
+   "n": 4
+  },
+  {
+   "id": "hipopotamo",
+   "t": "hipopótamo",
+   "s": [
+    "hi",
+    "po",
+    "pó",
+    "ta",
+    "mo"
+   ],
+   "i": "hippopotamus",
+   "n": 4
+  },
+  {
+   "id": "computadora",
+   "t": "computadora",
+   "s": [
+    "com",
+    "pu",
+    "ta",
+    "do",
+    "ra"
+   ],
+   "i": "laptop",
+   "n": 4
+  },
+  {
+   "id": "estrella",
+   "t": "estrella",
+   "s": [
+    "es",
+    "tre",
+    "lla"
+   ],
+   "i": "star",
+   "n": 4
+  },
+  {
+   "id": "dragon",
+   "t": "dragón",
+   "s": [
+    "dra",
+    "gón"
+   ],
+   "i": "dragon-face",
+   "n": 4
+  },
+  {
+   "id": "princesa",
+   "t": "princesa",
+   "s": [
+    "prin",
+    "ce",
+    "sa"
+   ],
+   "i": "princess",
+   "n": 4
+  },
+  {
+   "id": "sombrero",
+   "t": "sombrero",
+   "s": [
+    "som",
+    "bre",
+    "ro"
+   ],
+   "i": "top-hat",
+   "n": 4
+  },
+  {
+   "id": "tractor",
+   "t": "tractor",
+   "s": [
+    "trac",
+    "tor"
+   ],
+   "i": "tractor",
+   "n": 4
+  },
+  {
+   "id": "cangrejo",
+   "t": "cangrejo",
+   "s": [
+    "can",
+    "gre",
+    "jo"
+   ],
+   "i": "crab",
+   "n": 4
+  },
+  {
+   "id": "brazo",
+   "t": "brazo",
+   "s": [
+    "bra",
+    "zo"
+   ],
+   "i": "flexed-biceps",
+   "n": 4
+  }
+ ],
+ "frases": [
+  {
+   "id": "f-1",
+   "t": "El pato toma sopa.",
+   "n": 1,
+   "i": "duck"
+  },
+  {
+   "id": "f-2",
+   "t": "La luna y el oso.",
+   "n": 1,
+   "i": "bear"
+  },
+  {
+   "id": "f-3",
+   "t": "Mamá me da pan.",
+   "n": 1,
+   "i": "bread"
+  },
+  {
+   "id": "f-4",
+   "t": "El mono come una banana.",
+   "n": 1,
+   "i": "monkey"
+  },
+  {
+   "id": "f-5",
+   "t": "El conejo come zanahoria.",
+   "n": 2,
+   "i": "rabbit"
+  },
+  {
+   "id": "f-6",
+   "t": "La paloma toma helado.",
+   "n": 2,
+   "i": "dove"
+  },
+  {
+   "id": "f-7",
+   "t": "Mi perro corre rápido.",
+   "n": 2,
+   "i": "dog"
+  },
+  {
+   "id": "f-8",
+   "t": "El ratón come queso.",
+   "n": 2,
+   "i": "cheese-wedge"
+  },
+  {
+   "id": "f-9",
+   "t": "El elefante toca la guitarra.",
+   "n": 3,
+   "i": "elephant"
+  },
+  {
+   "id": "f-10",
+   "t": "La tortuga vuela en globo.",
+   "n": 3,
+   "i": "balloon"
+  },
+  {
+   "id": "f-11",
+   "t": "El tigre lee un libro.",
+   "n": 3,
+   "i": "tiger"
+  },
+  {
+   "id": "f-12",
+   "t": "El dinosaurio anda en bicicleta.",
+   "n": 4,
+   "i": "t-rex"
+  },
+  {
+   "id": "f-13",
+   "t": "El cocodrilo lleva un sombrero.",
+   "n": 4,
+   "i": "crocodile"
+  },
+  {
+   "id": "f-14",
+   "t": "Tres tristes tigres comen trigo.",
+   "n": 4,
+   "i": "tiger"
+  }
+ ],
+ "pepe": {
+  "hola": "¡Hola! Soy Pepe, el loro. ¿Me enseñás a hablar?",
+  "nombre": "¿Cómo te llamás?",
+  "escucha": "Escuchá.",
+  "vos": "Ahora vos.",
+  "repito": "¡Ahora repito yo!",
+  "bien1": "¡Qué bien que probaste!",
+  "bien2": "¡Me encanta escucharte!",
+  "bien3": "¡Esa te salió!",
+  "bien4": "¡Ganaste una pluma!",
+  "bien5": "¡Así se practica!",
+  "casi1": "¡Estuviste cerquita! Probamos de nuevo otro día.",
+  "casi2": "¡Buen intento! A mí también me cuesta.",
+  "luego": "No pasa nada. La dejamos para después.",
+  "toca": "Tocá las sílabas en orden.",
+  "otra": "Mmm, esa no va todavía. Probá con otra.",
+  "armaste": "¡Armaste la palabra!",
+  "junta": "Tocá una letra y después una vocal. ¡Vamos a juntarlas!",
+  "tunombre": "¡Estas son las letras de tu nombre!",
+  "dificil": "Esta es larga. Vamos despacito, de a un pedacito.",
+  "aire": "Tomamos aire despacito... y lo soltamos.",
+  "fin": "¡Listo por hoy! Practicaste un montón. Mañana seguimos.",
+  "espejo": "Mirate en el espejo y mirá cómo se mueve tu boca.",
+  "loro": "¡Prrr! ¡Pepe quiere papa!"
+ }
+}

@@ -1,0 +1,13 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Buzón de Pepe</title><link rel="icon" href="img/parrot.svg"><link rel="stylesheet" href="estilo.css"></head>
+<body><main><h1>Buzón de Pepe</h1><form id="f"><label for="k">Clave</label><input id="k" type="password" autocomplete="current-password" required><button class="grande verde">Ver mensajes</button><p id="av" role="status"></p></form><div id="r"></div></main>
+<script>
+const f=document.getElementById('f'),r=document.getElementById('r'),av=document.getElementById('av');
+const p=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+f.onsubmit=async e=>{e.preventDefault();av.textContent='Buscando…';r.replaceChildren();
+ try{const q=await fetch('https://n8n.consultorarz.com/webhook/pepe-buzon',{headers:{'X-Pepe-Clave':document.getElementById('k').value.trim()}});
+  if(q.status===403||q.status===401){av.textContent='La clave no es correcta.';return}if(!q.ok)throw 0;const d=await q.json();av.textContent='';f.hidden=true;
+  const c=p('div','','leer');c.append(p('h2','Pepe se usó en '+d.personas+' aparatos'),p('p',`${d.practicas} prácticas terminadas. ${d.volvieron} volvieron a practicar otra vez.`),p('p',`¿Sirvió? Sí: ${d.si}. Un poco: ${d.poco}. No: ${d.no}.`),p('p','Edades: '+(Object.entries(d.edades).map(([k,v])=>`${k}: ${v}`).join(', ')||'sin datos')),p('h2','Mensajes'));
+  if(!d.mensajes.length)c.append(p('p','Todavía no hay mensajes.'));
+  const T={si:'Sirvió',poco:'Sirvió un poco',no:'No sirvió'};for(const m of d.mensajes){c.append(p('h3',`${T[m.sirvio]}, ${m.quien||'sin dato'}, ${m.fecha.split(' ')[0].split('-').reverse().join('/')} ${m.fecha.split(' ')[1]||''}`),p('p',m.mensaje||'(sin texto)'))}
+  r.append(c)}catch{av.textContent='No se pudo leer el buzón. Revisá la conexión y probá de nuevo.'}};
+</script></body></html>
