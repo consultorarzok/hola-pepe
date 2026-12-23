@@ -29,7 +29,7 @@ async function decir(lista,pausa=180){
   callar();const mio=turno;audio();
   for(const x of [].concat(typeof lista==='string'?[lista]:lista)){
     const [k,i=0,al]=Array.isArray(x)?x:[x];
-    try{const b=await traer((k.includes("/")?k:`audio/${k}.mp3`)+"?v=5");if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
+    try{const b=await traer((k.includes("/")?k:`audio/${k}.mp3`)+"?v=6");if(mio!==turno)return false;al?.();await tocar(b,C.cortes[k]?.[i])}catch{}
     if(mio!==turno)return false;await espera(pausa);if(mio!==turno)return false}
   return true}
 async function decirNombre(cual){ // "hola" o "bravo": voz grabada si el nombre es común; si no, la voz del aparato
@@ -75,11 +75,12 @@ function boca(k){ // forma de los labios, dientes y lengua vista de frente
 const dib=i=>`<img class="dibujo" src="img/${i}.svg" alt="">`;
 
 /* ---------- Pantallas ---------- */
-let limpiar=null;
+let limpiar=null,noes=0,seguidos=0; // cuántas veces Pepe escuchó otra cosa hoy
 function pantalla(titulo,html,clase=''){callar();cortarMic();limpiar?.();limpiar=null;consigna=null;ocupado=false;clearTimeout(ocio);$('#barra').hidden=!titulo;$('#titulo').textContent=titulo||'';$('#escena').hidden=false;app.className=clase;app.innerHTML=html;scrollTo(0,0);pluma(0)}
 function pluma(n=1){const y=yo();if(!y)return;y.plumas=(y.plumas||0)+n;$('#plumas b').textContent=y.plumas;if(n)guardar()}
 const clic=(s,f)=>app.querySelectorAll(s).forEach(b=>b.addEventListener('click',e=>f(b,e)));
 
+const CREDITO='<footer class="credito"><p>Creado por Consultora RZ</p><img src="img/consultora-rz.png" alt="Consultora RZ &amp; Asociados" width="720" height="141"><a href="https://consultorarz.com" target="_blank" rel="noopener">consultorarz.com</a></footer>';
 function portada(){
   const otros=Object.keys(mem.chicos);
   pantalla('',`<h1>Hola, soy Pepe</h1><p>Soy un loro que está aprendiendo a hablar. ¿Practicamos juntos?</p>
@@ -88,7 +89,7 @@ function portada(){
   <div class="fila"><label for="edad">Edad</label><select id="edad" style="width:auto"><option value="">Elegir</option>${['3','4','5','6','7','8','9','10+'].map(e=>`<option>${e}</option>`).join('')}</select></div>
   ${OIDO?`<label class="permiso"><input type="checkbox" id="permiso" ${mem.oido?'checked':''}><span>Soy un adulto y dejo que Pepe escuche las palabras para responderle. La voz va a nuestro servidor, se analiza y se descarta: no la guardamos.</span></label>`:''}
   <button class="grande verde">¡Vamos!</button></form>
-  <button class="texto" id="p-fam">Para la familia</button><p id="contador" class="chico"></p>`,'centro');
+  <button class="texto" id="p-fam">Para la familia</button><p id="contador" class="chico"></p>${CREDITO}`,'centro');
   clic('[data-n]',b=>entrar(b.dataset.n));clic('#p-fam',familia);const pe=$('#permiso');if(pe)pe.onchange=()=>{mem.oido=pe.checked;guardar()};
   app.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const n=$('#nombre').value.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^| )(.)/g,(m,a,l)=>a+may(l)),k=plano(n);if(n.length<2)return;mem.chicos[k]||={plumas:0,sabe:{}};if(OIDO)mem.oido=$('#permiso').checked;Object.assign(mem.chicos[k],{nombre:n,edad:$('#edad').value||mem.chicos[k].edad||''});guardar();entrar(k)});
   fetch(API+'pepe-numeros').then(r=>r.json()).then(d=>{const c=$('#contador');if(c&&d.personas>1)c.textContent=`Pepe ya se usó en ${d.personas.toLocaleString('es-AR')} teléfonos y computadoras.`}).catch(()=>{})}
@@ -96,7 +97,7 @@ function portada(){
 async function entrar(k){mem.actual=k;guardar();anotar('visita');inicio(false);saltar();const y=yo();if(await decirNombre('hola')){if(!y.vio2){y.vio2=1;guardar();if(await decir('h-hola'))miNombre()}else guiar(()=>decir(peque()?['h-mjugar','h-mnombre','h-mnido']:'h-mision'))}}
 const huevos=n=>`<svg viewBox="0 0 64 48" aria-hidden="true"><ellipse cx="22" cy="20" rx="9" ry="12" fill="#fff" stroke="#8FC4DA" stroke-width="2"/><ellipse cx="42" cy="20" rx="9" ry="12" fill="#FFD23F"/><path d="M4 24q28 12 56 0-2 22-28 22T4 24z" fill="#7A4A2B"/><path d="M10 32q22 9 44 0M16 39q16 6 32 0" stroke="#B98254" stroke-width="2.5" fill="none"/></svg>`;
 
-function inicio(hablar=true){const y=yo();if(!y)return portada();
+function inicio(hablar=true){noes=seguidos=0;const y=yo();if(!y)return portada();
   const V={hoy,nombre:miNombre,nido:miNido,cual:()=>serie([['cual'],['cual']],'¿Cuál dije?'),letras,junta,palabras:()=>elegir([1,2],'Palabras'),dificil:()=>elegir([3,4],'Difíciles'),frases:()=>serie(C.frases.filter(f=>f.n<=(y.nivel||4)).map(x=>['frase',x]),'Frases'),espejo,aire,familia,buzon,portada,mas:()=>menu(true)};
   const menu=todo=>{if(peque()&&!todo){pantalla('Hola, '+y.nombre,`<div class="menu tres"><button class="hoy" data-v="hoy"><img src="img/parrot.svg" alt="">Jugar</button><button data-v="nombre"><span class="ej">${esc(may(y.nombre[0]))}</span>Mi nombre</button><button data-v="nido">${huevos()}Mi nido</button></div><div class="fila"><button class="texto" data-v="mas">Más juegos</button><button class="texto" data-v="familia">Para la familia</button><button class="texto" data-v="portada">Cambiar de nombre</button></div>`);
     clic('[data-v]',b=>{audio();V[b.dataset.v]()});if(hablar)guiar(()=>decir(['h-mjugar','h-mnombre','h-mnido']));return}
@@ -177,7 +178,6 @@ function elegir(ns,t){const y=yo(),ws=C.palabras.filter(w=>ns.includes(w.n)&&tie
 /* Práctica de hoy: un solo sonido por día. 5 pasos; 3 pasos de 3 a 5 años */
 const LLAVE={r:'rr',rr:'rr'};
 const conLetra=l=>{const k=LLAVE[l.id]||l.id;return SONIDOS[k]?w=>tiene(w,k):w=>w.t.includes(l.l.toLowerCase())};
-let noes=0,seguidos=0;
 function hoy(){const y=yo(),s=y.sabe,nivel=y.nivel||1,ch=peque(),tope=ch?1:Math.min(4,nivel+1),ord=a=>mezcla(a).sort((x,z)=>(s['p-'+x.id]??.5)-(s['p-'+z.id]??.5));noes=seguidos=0;
   const pal=C.palabras.filter(w=>w.n<=tope&&(!ch||w.s.length<3)),cand='m p t n b l s c d f g j ch ll r'.split(' ').map(id=>C.letras.find(l=>l.id===id)).filter(l=>l.e<=Math.max(ch?2:3,Math.min(4,nivel+1))&&pal.filter(conLetra(l)).length>=3);
   const L=(y.foco&&y.foco!=='tr'&&C.letras.find(l=>l.id===y.foco))||cand[(y.sesiones||0)%cand.length],f=y.foco==='tr'?w=>tiene(w,'tr'):conLetra(L);
@@ -193,7 +193,7 @@ function serie(pasos,titulo,volver=inicio,esHoy=false){let i=0;const ver=()=>{if
 function usarMic(mic,alFin){mic.onclick=async()=>{if(flujo){cortarMic();return}const av=t=>{const a=$('#av');if(a&&mic.isConnected)a.textContent=t},txt=t=>mic.querySelector('span').textContent=t;consigna&&clearTimeout(ocio);
     if(!navigator.mediaDevices||!window.MediaRecorder){av('Este navegador no deja grabar. Igual pueden decirla en voz alta y tocar «Seguir».');return}
     mic.disabled=true;ocupado=true;clearTimeout(ocio);
-    try{const b=await grabar(()=>{mic.disabled=false;mic.classList.add('graba');txt('Te escucho');av('')});if(!mic.isConnected)return;mic.classList.remove('graba');txt('Hablar');mic.disabled=true;await alFin(b)}
+    try{const b=await grabar(()=>{mic.disabled=false;mic.classList.add('graba');txt('Te escucho')});if(!mic.isConnected)return;mic.classList.remove('graba');txt('Hablar');mic.disabled=true;await alFin(b)}
     catch(e){cortarMic();av(e.name==='NotAllowedError'?'Falta el permiso del micrófono. Un adulto puede darlo desde el candado de la dirección.':'No pude usar el micrófono. Igual pueden decirla en voz alta y tocar «Seguir».')}
     if(!mic.isConnected)return;ocupado=false;mic.classList.remove('graba');txt('Hablar');mic.disabled=false}}
 const PISTAS={k:'pk',s:'ps',f:'pf',l:'pl',t:'pt',p:'pp',C:'pch',x:'pj'};
@@ -202,25 +202,26 @@ function practicar(caja,tipo,x,sig,facil){
   const cara=tipo==='letra'?`<div class="fila"><p class="letrota">${x.l}${x.l.toLowerCase()}</p>${boca(x.b)}</div><p class="pista">${x.pista}</p><div class="fila">${dib(x.i).replace('dibujo"','dibujo" style="width:4rem"')}<b style="font-size:1.6rem">${may(x.p)}</b></div>`
    :tipo==='palabra'?`${dib(x.i)}<p class="palabra">${x.s.map((s,i)=>`<button data-s="${i}">${may(s)}</button>`).join('')}</p>`:`${dib(x.i)}<p class="frase">${x.t}</p>`;
   caja.innerHTML=`<div class="tarjeta">${cara}</div><div class="acciones"><button id="oir">${I.oreja}Escuchar</button><button id="mic" class="mic">${I.mic}<span>Hablar</span></button><button id="sig">${I.sigue}Seguir</button></div><p id="av" class="chico" style="text-align:center" role="status"></p><div class="fila"><button class="texto" id="repe" hidden>Oír mi voz</button><button class="texto" id="adulto" hidden>Adulto: sí la dijo bien</button></div>`;
+  if(OIDO&&!mem.oido&&tipo==='palabra')$('#av').textContent='Pepe no está corrigiendo. Un adulto puede activarlo en «Para la familia».';
   const marca=i=>()=>caja.querySelectorAll('[data-s]').forEach((b,k)=>b.classList.toggle('suena',k===i));
   const pasosDe=()=>tipo==='palabra'&&x.s.length>1?[clave,...x.s.map((_,i)=>['c-'+x.id,i,marca(i)]),[clave,0,marca(-1)]]:[clave],modelo=()=>decir(pasosDe(),260);
   const mic=$('#mic'),sabe=v=>{y.sabe[clave]=Math.max(0,Math.min(3,(y.sabe[clave]??0)+v));guardar()};
-  const cerrar=async(frases,v)=>{if(listo)return;listo=true;mic.disabled=true;cortarMic();sabe(v);pluma();if(tipo==='palabra'){alNido(x);frases=[].concat(frases,'h-nido')}saltar();await decir(frases);if(mic.isConnected)sig()};
+  const cerrar=async(frases,v)=>{if(listo)return;listo=true;mic.disabled=true;cortarMic();sabe(v);pluma();if(v>0){if(tipo==='palabra'){alNido(x);frases=[].concat(frases,'h-nido')}saltar()}await decir(frases);if(mic.isConnected)sig()};
   $('#oir').onclick=()=>modelo();$('#sig').onclick=()=>{cortarMic();if(!listo){listo=true;callar();sig()}};$('#repe').onclick=()=>{if(voz){callar();tocar(voz)}};
   $('#adulto').onclick=()=>{noes=Math.max(0,noes-1);seguidos=0;cerrar('h-'+azar(['si1','si2','si3']),1)};
   clic('[data-s]',b=>{const i=+b.dataset.s;marca(i)();decir(x.s.length>1?[['c-'+x.id,i]]:clave)});
-  usarMic(mic,async b=>{const copia=b,juzga=OIDO&&mem.oido&&tipo==='palabra'&&noes<3;let r=null;
+  usarMic(mic,async b=>{const copia=b,juzga=OIDO&&mem.oido&&tipo==='palabra';let r=null;
     if(juzga){$('#pepe').classList.add('escucha');r=await evaluar(copia,clave);$('#pepe').classList.remove('escucha');if(!mic.isConnected||listo)return}
     const seOye=nivelar(b);if(seOye){voz=b;$('#repe').hidden=false}
-    let k=r?.r;if(k==='no'&&peque())k='modelo';
+    let k=juzga?r?.r||'duda':'';if(k==='no'&&peque())k='modelo';
     if(!seOye||k==='silencio'){if(++mudo>2)return cerrar(['h-duda2',clave],0);return void await decir('h-silencio')}
     if(k==='si'){seguidos=0;return cerrar('h-'+azar(['si1','si2','si3']),1)}
-    if(k==='modelo')return cerrar(['h-modelo',...pasosDe()],0);
-    if(k==='duda'){if(++duda>1)return cerrar(['h-duda2',clave],0);return void await decir('h-duda1')}
+    if(k==='modelo'||(k==='no'&&noes>=3)){if(++duda>1||k==='no')return cerrar(['h-duda2',...pasosDe()],0);$('#adulto').hidden=false;return void await decir(['h-noentendi',...pasosDe(),'h-probamos'],260)}
+    if(k==='duda'){if(++duda>1)return cerrar(['h-duda2',clave],0);$('#adulto').hidden=false;return void await decir('h-duda1')}
     if(k==='no'){noes++;$('#adulto').hidden=false;
       if(++no>1){if(++seguidos>1&&facil){facil(azar(C.palabras.filter(w=>w.n===1&&w.s.length===2)));seguidos=0}return cerrar(['h-no2',...pasosDe()],-.5)}
       const p=PISTAS[r.sonido];return void await decir([r.falta?'h-falta':'h-no1',...pasosDe(),...(p&&!r.falta?['h-'+p]:[]),'h-probamos'],260)}
-    callar();const mio=turno;await tocar(voz);if(mio===turno&&mic.isConnected)await cerrar('h-'+azar(['bien1','bien2','bien4','bien5']),.5)});
+    callar();const mio=turno;await tocar(voz);if(mio===turno&&mic.isConnected)await cerrar(tipo==='palabra'?'h-bien1':'h-'+azar(['bien1','bien2','bien5']),.5)});
   guiar(async()=>await decir(tipo==='frase'?'h-frase':[])&&await modelo()&&decir(tipo==='palabra'?'h-decila':'h-proba'))}
 
 /* Armar la palabra con sus sílabas */
@@ -253,7 +254,7 @@ ${y?`<h2>Ajustes de ${esc(y.nombre)}</h2><label for="foco">Sonido que quieren pr
 <h2>Cuándo consultar</h2><p>Cada chico tiene su ritmo y la erre es de los sonidos que más tardan. Pidan una consulta con fonoaudiología si:</p><ul><li>a los 4 años o más, las personas de afuera de la familia no le entienden;</li><li>a los 6 años sigue cambiando o salteando varios sonidos;</li><li>arma frases muy cortas o no entiende consignas simples;</li><li>se traba con esfuerzo, se tapa la boca o evita hablar;</li><li>tuvo muchas otitis, pide que le repitan o sube mucho el volumen;</li><li><b>perdió palabras o habilidades que ya tenía: en ese caso, cuanto antes.</b></li></ul><p>No hace falta esperar: junto con la fonoaudióloga, pidan un control de audición. Si sufre, se aísla o lo cargan en la escuela, sumen también a un psicólogo o psicóloga infantil.</p>
 <h2>Qué guardamos</h2><ul><li>El nombre y los avances quedan en este aparato.</li>${OIDO?`<li>Si un adulto lo permite, la voz de las palabras viaja a nuestro servidor para compararla, sin el nombre, y se descarta en el momento. No la guardamos ni la compartimos con otras empresas. Sin permiso, la voz no sale del aparato.</li><li>La cámara no se envía ni se guarda.</li>`:'<li>La voz y la cámara no se envían ni se guardan en ningún lado. La grabación se borra al pasar de tarjeta.</li>'}<li>Contamos cuántos aparatos usan Pepe, cuántas prácticas terminan y la edad elegida, con un número al azar y sin nombre.</li><li>Si dejan un mensaje en el buzón, lo leemos nosotros. No pongan apellido ni teléfono.</li></ul>
 <h2>En qué se basa</h2><p>Escuchar un modelo, probar, oírse, juntar sílabas y volver sobre lo que cuesta son recursos habituales de la fonoaudiología. No incluimos ejercicios de soplar o mover la lengua como tratamiento, porque su utilidad para corregir sonidos no está demostrada.</p><ul class="chico"><li><a href="https://www.asha.org/practice-portal/clinical-topics/articulation-and-phonology/" rel="noopener">ASHA: trastornos de los sonidos del habla</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11606383/" rel="noopener">Revisión sobre práctica del habla en casa (2025)</a></li><li><a href="https://talkbank.org/phon/access/0docs/vivar2009.pdf" rel="noopener">Desarrollo de los sonidos del español entre los 3 y los 5 años (Vivar y León, 2009)</a></li><li><a href="https://www.nidcd.nih.gov/health/speech-and-language" rel="noopener">NIDCD: hitos del habla y el lenguaje</a></li></ul>
-${y?`<button class="texto" id="borrar">Borrar los datos de ${esc(y.nombre)} de este aparato</button>`:''}</div>`);$('#escena').hidden=true;const pm=$('#perm2');if(pm)pm.onchange=()=>{mem.oido=pm.checked;guardar()};
+${y?`<button class="texto" id="borrar">Borrar los datos de ${esc(y.nombre)} de este aparato</button>`:''}</div>${CREDITO}`);$('#escena').hidden=true;const pm=$('#perm2');if(pm)pm.onchange=()=>{mem.oido=pm.checked;guardar()};
   if(y){$('#foco').onchange=e=>{y.foco=e.target.value;guardar()};$('#ed2').onchange=e=>{y.edad=e.target.value;guardar()};$('#niv').onchange=e=>{y.nivel=+e.target.value;guardar()};
     clic('#borrar',b=>{if(b.dataset.ok){delete mem.chicos[mem.actual];delete mem.actual;guardar();portada()}else{b.dataset.ok=1;b.textContent='Tocá otra vez para borrar. No se puede deshacer.'}})}}
 
